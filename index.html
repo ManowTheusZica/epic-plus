@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Epic Plus — Mod de Balanceamento para Angry Birds Epic</title>
+<style>
+  :root{
+    --bg:#0c0e13; --panel:#141821; --line:#232a37; --fg:#e9eef6; --dim:#8d97a8;
+    --brand:#f5b32d; --brand2:#e8622c; --ok:#4ade80;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--fg);
+       font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;line-height:1.65}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  header{position:relative;padding:80px 0 60px;text-align:center;overflow:hidden;
+         border-bottom:1px solid var(--line)}
+  header::before{content:"";position:absolute;inset:-60% -20% auto -20%;height:140%;
+    background:radial-gradient(circle at 50% 0%, rgba(245,179,45,.20), transparent 55%),
+               radial-gradient(circle at 80% 30%, rgba(232,98,44,.16), transparent 45%);
+    pointer-events:none}
+  .badge{display:inline-block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+         color:var(--brand);border:1px solid rgba(245,179,45,.35);padding:5px 12px;border-radius:999px;
+         background:rgba(245,179,45,.08);position:relative}
+  h1{font-size:clamp(30px,5vw,52px);margin:18px 0 10px;line-height:1.1;position:relative}
+  h1 span{background:linear-gradient(90deg,var(--brand),var(--brand2));
+          -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--dim);max-width:640px;margin:0 auto 26px;position:relative;font-size:17px}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+  .btn{display:inline-block;padding:13px 26px;border-radius:10px;text-decoration:none;
+       font-weight:700;font-size:15px;border:1px solid transparent;transition:.15s}
+  .btn-main{background:linear-gradient(135deg,var(--brand),var(--brand2));color:#1a1205}
+  .btn-main:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .btn-ghost{border-color:var(--line);color:var(--fg);background:var(--panel)}
+  .btn-ghost:hover{border-color:var(--brand)}
+
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:26px;margin:0 0 6px}
+  .lead{color:var(--dim);margin:0 0 28px;font-size:15px}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .card h3{margin:0 0 8px;font-size:16px}
+  .card p{margin:0;color:var(--dim);font-size:14px}
+  .num{font-family:ui-monospace,Consolas,monospace;color:var(--brand);font-size:13px;letter-spacing:.08em}
+  .big{font-size:30px;font-weight:800;color:var(--fg);display:block;margin-bottom:2px}
+
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+  ol.steps li{counter-increment:s;position:relative;padding:0 0 18px 46px;color:var(--dim)}
+  ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;
+    border-radius:50%;background:rgba(245,179,45,.14);border:1px solid rgba(245,179,45,.4);
+    color:var(--brand);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+  ol.steps b{color:var(--fg)}
+
+  .ver{display:flex;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .ver:last-child{border:0}
+  .ver .tag{flex:0 0 62px;color:var(--brand);font-family:ui-monospace,monospace;font-weight:700}
+  .ver .txt{color:var(--dim)}
+  .ver .txt b{color:var(--fg);display:block}
+
+  details{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+          padding:14px 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600;font-size:15px}
+  details p{color:var(--dim);margin:10px 0 0;font-size:14px}
+
+  .warn{background:rgba(232,98,44,.08);border:1px solid rgba(232,98,44,.35);
+        border-radius:12px;padding:16px 18px;font-size:14px;color:#f3c9b6}
+  .warn b{color:#ffd9c7}
+
+  footer{padding:36px 0 60px;text-align:center;color:var(--dim);font-size:13px}
+  code{background:#0a0c11;border:1px solid var(--line);padding:2px 6px;border-radius:5px;
+       font-size:13px;color:#c9d3e3}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="badge">Angry Birds Epic · PC &amp; Android</span>
+    <h1>Epic <span>Plus</span></h1>
+    <p class="sub">
+      Um mod de <b>balanceamento</b> que conserta a economia do jogo: preços justos,
+      drops que valem a pena, calendário de login decente e o porco dourado sem enrolação.
+      Só dados — nenhum item inventado, nenhuma arte nova, nada que quebre o save.
+    </p>
+    <div class="cta">
+      <a class="btn btn-main" href="#instalar">Como instalar</a>
+      <a class="btn btn-ghost" href="#mudancas">Ver o que muda</a>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Por que existe</h2>
+    <p class="lead">O Epic morreu com uma economia hostil: drop de 1 moeda, calendário que dá 15 de ouro, item de conjunto a 2% e loja com preço de jogo mobile de 2014. O Epic Plus não adiciona conteúdo — ele conserta as contas.</p>
+    <div class="grid">
+      <div class="card"><span class="num">01</span><h3>Progressão mais rápida</h3><p>Moedas por porco ×10 e XP ×5 nas fases. Você para de farmar a mesma fase 40 vezes.</p></div>
+      <div class="card"><span class="num">02</span><h3>Loja honesta</h3><p>Os 5 pacotes de Moeda da Sorte com preço coerente e o Tesouro do Red disponível de verdade.</p></div>
+      <div class="card"><span class="num">03</span><h3>Porco dourado útil</h3><p>85% de chance de item de conjunto na arena e pool limpo: 25 itens únicos, sem variante repetida.</p></div>
+      <div class="card"><span class="num">04</span><h3>Calendário que dá gosto</h3><p>32 dias com lucky coins, poções, shards e maestria — em vez de 15 de ouro.</p></div>
+      <div class="card"><span class="num">05</span><h3>Skins desbloqueadas</h3><p>34 skins que já existiam no jogo e nunca apareciam agora caem na arena.</p></div>
+      <div class="card"><span class="num">06</span><h3>Forja acessível</h3><p>Todas as 93 receitas com metade do custo em ouro.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="mudancas">
+  <div class="wrap">
+    <h2>O que muda, número por número</h2>
+    <p class="lead">Tudo verificado no arquivo de balancing: 54 blocos, 2044 tabelas de loot, 453 ofertas — comparadas uma por uma antes de cada entrega.</p>
+    <div class="grid">
+      <div class="card"><span class="big">×10</span><p>moedas por porco derrotado</p></div>
+      <div class="card"><span class="big">×5</span><p>XP por porco derrotado</p></div>
+      <div class="card"><span class="big">85%</span><p>chance de item de conjunto no porco dourado da arena</p></div>
+      <div class="card"><span class="big">32</span><p>dias de calendário com recompensa real</p></div>
+      <div class="card"><span class="big">44</span><p>skins no pool de recompensa da arena</p></div>
+      <div class="card"><span class="big">50%</span><p>desconto no ouro de todas as receitas</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="instalar">
+  <div class="wrap">
+    <h2>Instalação (2 minutos)</h2>
+    <p class="lead">Você troca um arquivo. Nada de APK modificado, nada de instalar programa.</p>
+    <ol class="steps">
+      <li><b>Feche o jogo.</b> Se o jogo estiver aberto, ele regrava o arquivo e o mod “não funciona”.</li>
+      <li><b>Faça backup</b> do arquivo atual: renomeie para <code>live_...bytes.BACKUP</code></li>
+      <li><b>Copie</b> o <code>live_SerializedBalancingDataContainer_3.0.1.bytes</code> do mod para
+          <code>...\EpicPlus_Data\StreamingAssets\local\</code></li>
+      <li><b>Abra o jogo</b> e confira: pacotes com preço novo, calendário premiado e porco dourado generoso.</li>
+    </ol>
+    <div class="warn">
+      <b>Antes de tudo:</b> faça um save manual. Mod de dados é reversível — basta devolver o backup —
+      mas save corrompido por crash não tem volta. Copie a pasta de save antes de testar.
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>O que o mod NÃO faz</h2>
+    <p class="lead">Transparência total, porque mod que promete demais quebra na sua mão.</p>
+    <div class="grid">
+      <div class="card"><h3>❌ Não cria classe nova</h3><p>Classe exige prefab, ícone e skill própria. Inventar id = jogo congela na abertura.</p></div>
+      <div class="card"><h3>❌ Não adiciona fase</h3><p>Fase é geometria e script de batalha, não está no arquivo de balanceamento.</p></div>
+      <div class="card"><h3>❌ Não mexe no servidor</h3><p>Arena e ranking são server-side. O mod não altera PvP online.</p></div>
+      <div class="card"><h3>❌ Não distribui o jogo</h3><p>Só o arquivo de patch. O jogo base é da Rovio — compre/instale por meios oficiais.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Histórico de versões</h2>
+    <p class="lead">Cada versão é cumulativa e testada contra a anterior.</p>
+    <div class="ver"><span class="tag">v27</span><div class="txt"><b>skins, forja e promoções</b>34 skins no pool da arena, 93 receitas 50% mais baratas e 3 cartões promocionais na loja.</div></div>
+    <div class="ver"><span class="tag">v25</span><div class="txt"><b>calendário + arena</b>32 dias de login com lucky coins e maestria; prêmio semanal da arena triplicado.</div></div>
+    <div class="ver"><span class="tag">v24</span><div class="txt"><b>pool limpo</b>o porco dourado sorteava 60 itens, mas só 25 eram únicos. Corte de variante repetida: 60 → 25.</div></div>
+    <div class="ver"><span class="tag">v23</span><div class="txt"><b>sorte do porco</b>item de conjunto de 30% para 85% na arena e no baú diário.</div></div>
+    <div class="ver"><span class="tag">v22</span><div class="txt"><b>drops</b>moedas ×10 e XP ×5, sempre aplicados sobre o arquivo original.</div></div>
+    <div class="ver"><span class="tag">v20</span><div class="txt"><b>economia</b>preço dos 5 pacotes de Moeda da Sorte e recriação do Tesouro do Red.</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Perco meu save?</summary><p>Não. O mod troca um arquivo de dados e não toca no save. Ainda assim, faça backup antes — crash por outro motivo pode corromper.</p></details>
+    <details><summary>Funciona no APK do Android?</summary><p>Funciona no arquivo equivalente dentro do APK, mas é preciso reassinar o pacote — e o Android trata como app diferente se a assinatura mudar. No PC é só copiar.</p></details>
+    <details><summary>Por que o calendário não deu tudo de uma vez?</summary><p>O dia é controlado pela data do sistema. O prêmio novo vale a partir do próximo dia que você abrir o jogo.</p></details>
+    <details><summary>A arena vai funcionar online?</summary><p>Arena e ranking dependem do servidor. O mod não altera PvP, só as recompensas locais da tabela de arena.</p></details>
+    <details><summary>Posso usar junto com outro mod?</summary><p>Só se o outro mod não mexer no mesmo arquivo. Dois patches no mesmo <code>.bytes</code> se sobrescrevem — o último instalado ganha.</p></details>
+    <details><summary>Deu tela preta / travou ao abrir a loja</summary><p>Volte o backup. Essa falha é de um pacote específico; reinstale a versão anterior e reporte qual cartão estava na tela.</p></details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Quer jogar junto?</h2>
+    <p class="lead">O Epic é um jogo de 2014 com servidor vivo à força de comunidade. Se quiser chamar gente, é aqui que o povo está:</p>
+    <div class="grid">
+      <div class="card"><h3>r/angrybirdsepic</h3><p>Subreddit ativo. Poste o changelog e um print do antes/depois — número chama mais atenção que texto.</p></div>
+      <div class="card"><h3>Discord — ABE Modding Hub</h3><p>Servidor com canal de mod releases. É onde estão os outros modders e quem realmente instala patch.</p></div>
+      <div class="card"><h3>GameBanana</h3><p>Hospeda o patch com versão e changelog. Link fixo, sem morrer como link de nuvem.</p></div>
+      <div class="card"><h3>Vídeo de 60s</h3><p>Antes/depois do drop e do calendário. Um GIF curto vale mais que dez parágrafos de README.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Epic Plus</b> — mod de balanceamento não oficial, feito por fã, sem fins comerciais.</p>
+    <p>Angry Birds Epic é marca da Rovio Entertainment. Este projeto distribui apenas arquivos de configuração alterados,
+       não o jogo, e não é afiliado à Rovio.</p>
+  </div>
+</footer>
+
+<script>
+  // acordeao: abre um, fecha os outros
+  var itens = document.querySelectorAll("details");
+  for (var i = 0; i < itens.length; i++) {
+    itens[i].addEventListener("toggle", function () {
+      if (!this.open) return;
+      for (var j = 0; j < itens.length; j++) if (itens[j] !== this) itens[j].open = false;
+    });
+  }
+</script>
+</body>
+</html>
