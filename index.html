@@ -142,20 +142,35 @@
 <section id="baixar">
   <div class="wrap">
     <h2>Baixar</h2>
-    <p class="lead">Dois arquivos, dois jeitos de jogar. Instale <b>um ou outro</b>, nunca os dois — eles são o mesmo arquivo.</p>
+    <p class="lead">Quatro dificuldades, um arquivo. Instale <b>um só</b> — para trocar, sobrescreva. Use o seletor para não errar o caminho.</p>
     <div class="grid">
       <div class="card">
-        <h3>Epic Plus v28 — normal</h3>
-        <p>Economia turbinada: moedas ×10, XP ×5, porco dourado a 85%, XP −40%, forja e dojo mais baratos.</p>
-        <p style="margin-top:12px"><a class="btn btn-main" href="downloads/EpicPlus_v28.bytes" download>Baixar v28.bytes</a></p>
+        <h3 style="color:#4ade80">FÁCIL</h3>
+        <p>Moedas ×20 · XP ×5 · porco dourado <b>95%</b> · curva de XP −50%<br><span style="color:#8d97a8;font-size:13px">Para ver o jogo inteiro rápido.</span></p>
+        <p style="margin-top:12px"><a class="btn btn-ghost" href="downloads/EpicPlus_FACIL.bytes" download>Baixar</a></p>
       </div>
       <div class="card">
-        <h3>Epic Plus Desafio</h3>
-        <p>Grind original de volta (moedas ×1, XP ×1, porco a 30%), mantendo skins, calendário, XP −40% e forja barata.</p>
-        <p style="margin-top:12px"><a class="btn btn-ghost" href="downloads/EpicPlus_Desafio.bytes" download>Baixar Desafio.bytes</a></p>
+        <h3 style="color:#f5b32d">NORMAL</h3>
+        <p>Moedas ×10 · XP ×5 · porco dourado <b>85%</b> · curva de XP −40%<br><span style="color:#8d97a8;font-size:13px">O equilíbrio do mod.</span></p>
+        <p style="margin-top:12px"><a class="btn btn-main" href="downloads/EpicPlus_NORMAL.bytes" download>Baixar</a></p>
+      </div>
+      <div class="card">
+        <h3 style="color:#e8622c">DIFÍCIL</h3>
+        <p>Moedas ×3 · XP ×2 · porco dourado <b>50%</b> · curva de XP −20%<br><span style="color:#8d97a8;font-size:13px">Cada moeda pesa.</span></p>
+        <p style="margin-top:12px"><a class="btn btn-ghost" href="downloads/EpicPlus_DIFICIL.bytes" download>Baixar</a></p>
+      </div>
+      <div class="card">
+        <h3 style="color:#c0392b">DESAFIO</h3>
+        <p>Moedas ×1 · XP ×1 · porco dourado <b>30%</b> · curva de XP original<br><span style="color:#8d97a8;font-size:13px">Economia original, skins e calendário liberados.</span></p>
+        <p style="margin-top:12px"><a class="btn btn-ghost" href="downloads/EpicPlus_DESAFIO.bytes" download>Baixar</a></p>
       </div>
     </div>
-    <p class="lead" style="margin-top:22px">O arquivo tem que ser renomeado para <code>live_SerializedBalancingDataContainer_3.0.1.bytes</code> na hora de instalar.</p>
+    <p class="lead" style="margin-top:22px">
+      <b>Seletor de dificuldade:</b> um programa em Python que troca o arquivo para você, com backup automático e
+      detecção da dificuldade já instalada. <a href="downloads/Seletor_Dificuldade.py" download>Baixar Seletor_Dificuldade.py</a>
+      (coloque na mesma pasta dos <code>.bytes</code>).
+    </p>
+    <p class="lead">O arquivo precisa ser renomeado para <code>live_SerializedBalancingDataContainer_3.0.1.bytes</code> na hora de instalar — o seletor já faz isso.</p>
   </div>
 </section>
 
